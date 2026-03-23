@@ -1,0 +1,274 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Paleta Minimalista - Center Plan Arquitetura */
+  /* Apenas Azul Golfinho + Cores Neutras */
+  --background: oklch(0.99 0 0);               /* Branco puro */
+  --foreground: oklch(0.15 0 0);               /* Preto profundo */
+  --card: oklch(0.98 0 0);                     /* Branco off */
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.52 0.12 235);             /* Azul Golfinho - mais vibrante */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0 0);                /* Cinza muito claro */
+  --secondary-foreground: oklch(0.20 0 0);
+  --muted: oklch(0.95 0 0);                    /* Cinza claro */
+  --muted-foreground: oklch(0.45 0 0);         /* Cinza médio */
+  --accent: oklch(0.93 0 0);                   /* Cinza suave */
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.90 0 0);
+  --input: oklch(0.96 0 0);
+  --ring: oklch(0.52 0.12 235);
+  --chart-1: oklch(0.52 0.12 235);
+  --chart-2: oklch(0.62 0.10 235);
+  --chart-3: oklch(0.35 0 0);
+  --chart-4: oklch(0.72 0.08 235);
+  --chart-5: oklch(0.45 0.10 235);
+  --radius: 0.5rem;
+  
+  /* Custom architectural colors */
+  --dolphin-blue: oklch(0.52 0.12 235);
+  --dolphin-blue-light: oklch(0.65 0.10 235);
+  --dolphin-blue-dark: oklch(0.40 0.12 235);
+  --dark-graphite: oklch(0.15 0 0);
+  --soft-graphite: oklch(0.45 0 0);
+  --warm-white: oklch(0.99 0 0);
+  --line-technical: oklch(0.75 0.05 235);
+}
+
+@theme inline {
+  --font-sans: 'Poppins', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Lora', 'Georgia', serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Architectural custom colors */
+  --color-dolphin-blue: var(--dolphin-blue);
+  --color-dolphin-blue-light: var(--dolphin-blue-light);
+  --color-dolphin-blue-dark: var(--dolphin-blue-dark);
+  --color-dark-graphite: var(--dark-graphite);
+  --color-soft-graphite: var(--soft-graphite);
+  --color-warm-white: var(--warm-white);
+  --color-line-technical: var(--line-technical);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Architectural Line Animations */
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-mask {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes blueprint-grid {
+  from {
+    opacity: 0;
+    background-size: 0px 0px;
+  }
+  to {
+    opacity: 0.15;
+    background-size: 40px 40px;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Animation Classes */
+.animate-draw-line {
+  animation: draw-line 2s ease-out forwards;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slide-in-right 0.8s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slide-in-left 0.8s ease-out forwards;
+}
+
+.animate-reveal {
+  animation: reveal-mask 1.2s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Blueprint Grid Background */
+.blueprint-grid {
+  background-image: 
+    linear-gradient(to right, var(--line-technical) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-technical) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Architectural Lines */
+.architectural-line {
+  background: linear-gradient(90deg, transparent, var(--dolphin-blue), transparent);
+  height: 1px;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pearl);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--soft-graphite);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-graphite);
+}
+
+/* Selection */
+::selection {
+  background: var(--dolphin-blue);
+  color: var(--warm-white);
+}
+
+/* Smooth Image Loading */
+img {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+img[data-loading="true"] {
+  opacity: 0;
+}
